@@ -1,11 +1,85 @@
-/* Опишите в этом файле все keyframes для проекта и стили анимаций иконки Like.
+.like-icon {
+  display: block;
+  transform-origin: center;
+}
 
-Будьте внимательны! Для корректной работы скриптов на этом сайте нужно, чтобы в HTML некоторые классы были названы особым образом:
-✦ like-icon — для svg-иконки анимированного сердца
-✦ card__like-button — для кнопки Like рядом с иконкой
-✦ card__icon-button — для кнопки, оборачивающей иконку
-✦ card__icon-button — для кнопки, оборачивающей иконку
-✦ is-liked — для обозначения состояния лайкнутой иконки в виде сердца
-✦ button__text — для обозначения текстового элемента внутри кнопки
+.heart {
+  transform-box: fill-box;
+  transform-origin: center;
+}
 
-*/
+.contour {
+  transition: fill 0.1s linear;
+}
+
+.core {
+  transition: fill 0.3s linear 0.03s;
+}
+
+.main-body {
+  transition: fill 0.3s linear;
+}
+
+.sparks {
+  opacity: 0;
+}
+
+.like-icon:hover :is(.core, .main-body) {
+  fill: var(--contour-color, #000);
+}
+
+.like-icon:is(:active, .is-liked) :is(.core, .main-body) {
+  fill: var(--animation-fill-color, #ff0000);
+}
+
+.like-icon:is(:hover, :active, .is-liked) .core {
+  transition-delay: 0s;
+}
+
+.like-icon:is(:hover, :active, .is-liked) .main-body {
+  transition-delay: 0.05s;
+}
+
+.like-icon.is-liked .contour {
+  fill: var(--animation-fill-color, #ff0000);
+  transition: fill 0.3s linear 0.06s;
+}
+
+.like-icon.is-liked .heart {
+  animation: heart-scale 0.3s ease-in 0.1s;
+}
+
+.like-icon.is-liked .sparks {
+  animation: sparks-flash 0.3s ease-in 0.3s;
+}
+
+@keyframes heart-scale {
+  50% {
+    transform: scale(1.25);
+  }
+}
+
+@keyframes sparks-flash {
+  50% {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .button,
+  .button::before,
+  .card__icon-button,
+  .like-icon .contour,
+  .like-icon .core,
+  .like-icon .main-body,
+  .like-icon.is-liked .contour,
+  .like-icon:is(:hover, :active, .is-liked) :is(.core, .main-body) {
+    transition-duration: 0s;
+    transition-delay: 0s;
+  }
+
+  .like-icon.is-liked .heart,
+  .like-icon.is-liked .sparks {
+    animation: none;
+  }
+}
